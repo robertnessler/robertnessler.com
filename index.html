@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robert Nessler</title>
+  <meta name="description" content="Robert Nessler. Slow is smooth, smooth is fast.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>html,body{color:#ece9df;background:#070706;margin:0}</style>
+  <script>
+(function () {
+  var KEY = "rn_ab_variant";
+  var params = new URLSearchParams(location.search);
+  var requested = params.get("v");
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  var variant;
+  if (requested === "jaguar" || requested === "sunset") variant = requested;
+  else if (stored === "jaguar" || stored === "sunset") variant = stored;
+  else {
+    var buf = new Uint8Array(1);
+    crypto.getRandomValues(buf);
+    variant = buf[0] < 128 ? "jaguar" : "sunset";
+  }
+  try { localStorage.setItem(KEY, variant); } catch (e) {}
+  document.documentElement.dataset.variant = variant;
+  location.replace("/" + variant + "/" + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+  <noscript>
+    <p><a href="/jaguar/">Jaguar</a> · <a href="/sunset/">Sunset</a></p>
+  </noscript>
+</body>
+</html>
