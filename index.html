@@ -27,6 +27,14 @@
   location.replace("/" + variant + "/" + location.search + location.hash);
 })();
 </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="72cc94ed-4519-4743-bccb-6f7e39a4d137"></script>
+  <script>
+    window.addEventListener('rn:analytics', function (e) {
+      if (window.umami && e && e.detail && e.detail.event) {
+        window.umami.track(e.detail.event, e.detail);
+      }
+    });
+  </script>
 </head>
 <body>
   <noscript>
