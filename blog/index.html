@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+(function () {
+  window.rnAb = {
+    track: function (eventName, payload) {
+      var detail = Object.assign({ event: eventName }, payload || {});
+      window.dispatchEvent(new CustomEvent("rn:analytics", { detail: detail }));
+    }
+  };
+  window.rnAb.track("page_view");
+})();
+</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08110d">
+<title>Blog — Robert Nessler</title>
+<link rel="canonical" href="https://robertnessler.com/blog/">
+<meta name="description" content="Writing by Robert Nessler.">
+<meta property="og:title" content="Blog — Robert Nessler">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robertnessler.com/blog/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#08110d;--white:#f7f2e8;--red:#8a6a2e;--line:#14241c3b;--gutter:5.55vw;--display:"Libre Baskerville",Georgia,"Times New Roman",serif;--sans:"Manrope",Arial,sans-serif;--condensed:"Barlow Condensed","Arial Narrow",sans-serif;--parchment:#e4e2d5;--ink:#1b2e22;--brass:#6f5420}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#071b12;scrollbar-color:#3d5a4a #071b12}
+body{color:var(--white);font-family:var(--sans);background:#071b12;-webkit-font-smoothing:antialiased;margin:0;display:flex;flex-direction:column;min-height:100svh}
+body,button,a{cursor:default}
+a{color:inherit;cursor:pointer;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:0 0;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:7px}
+::selection{color:#0b1510;background:#c9a85c}
+h1,h2,h3,p,figure{margin:0}
+svg{display:block}
+
+/* Masthead (matches homepage) */
+.masthead{z-index:5;height:clamp(72px,9.1svh,100px);padding:0 var(--gutter);background:#071b12;justify-content:space-between;align-items:center;display:flex;position:relative}
+.brand{width:65px;height:46px;color:var(--white);align-items:center;display:flex;position:relative}
+.brand svg{width:62px;height:42px;overflow:visible}
+.navigation{align-items:center;gap:clamp(30px,4vw,74px);display:flex}
+.nav-link,.micro{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.145em;font-size:15px;font-weight:500;line-height:1.2}
+.nav-link{align-items:center;gap:8px;padding:12px 0;display:inline-flex;position:relative}
+.nav-link:after{content:"";transform-origin:100%;background:currentColor;width:100%;height:1px;transition:transform .4s cubic-bezier(.22,.61,.36,1);position:absolute;bottom:5px;left:0;transform:scaleX(0)}
+.nav-link:hover:after,.nav-link[aria-current="page"]:after{transform-origin:0;transform:scaleX(1)}
+.nav-link[aria-current="page"]{color:#e3c98a}
+.nav-link[aria-current="page"]:after{background:#c9a85c}
+.nav-link svg{width:11px;height:11px}
+
+/* Blog header band: deep pine / moss */
+.blog-head{position:relative;overflow:hidden;isolation:isolate;padding:clamp(64px,8vw,120px) var(--gutter) clamp(60px,7vw,104px);background:linear-gradient(180deg,#071b12 0%,#0d2419 40%,#143324 100%);color:#f2ecdf}
+.blog-head:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(at 78% 20%,rgba(46,96,68,.38) 0%,rgba(46,96,68,0) 55%)}
+.blog-head:after{content:"";pointer-events:none;position:absolute;inset:0;opacity:.18;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.blog-kicker{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.18em;font-size:14px;font-weight:500;color:#c9a85c;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.blog-kicker:before{content:"";width:38px;height:1px;background:currentColor;display:block}
+.blog-title{font-family:var(--display);font-weight:400;letter-spacing:-.03em;font-size:clamp(64px,10vw,150px);line-height:1.02;color:#fcf4e5}
+.blog-sub{margin-top:18px;font-family:var(--display);font-style:italic;font-size:clamp(16px,1.5vw,21px);line-height:1.5;color:#d9e2d8cc;max-width:560px}
+
+/* Reading band: warm parchment so the embed's dark text stays crisp */
+.blog-reading{flex:1;background:linear-gradient(180deg,#143324 0,#3a4d33 26px,#8a8859 58px,var(--parchment) 112px,var(--parchment) 100%);color:var(--ink);padding:clamp(136px,12vw,176px) var(--gutter) clamp(80px,9vw,140px)}
+
+/* Footer (matches homepage) */
+.footer{padding:100px var(--gutter) 40px;background:linear-gradient(180deg,var(--parchment) 0%,#8a8859 4%,#6d7350 8%,#1d3a2a 18%,#0a1d14 40%,#071b12 100%);color:#f2ecdf;padding-top:170px}
+.footer-top{justify-content:space-between;align-items:center;margin-bottom:75px;display:flex}
+.footer-links{gap:45px;display:flex}
+.email{font-family:var(--display);font-weight:400;letter-spacing:-.025em;border-bottom:1px solid #f2ecdf40;justify-content:space-between;align-items:center;padding-bottom:30px;font-size:clamp(33px,6.3vw,120px);line-height:1.35;transition:color .4s;display:flex}
+.email:hover{color:#c7a45a}
+.email-at{font-family:var(--sans);letter-spacing:0;padding:0 .02em;font-weight:500}
+.email svg{flex-shrink:0;width:.68em;height:.68em;transition:transform .4s}
+.email:hover svg{transform:translate(5px,-5px)}
+.footer-baseline{justify-content:space-between;align-items:center;margin-top:35px;display:flex}
+.footer-baseline .micro{color:#a9b8ae;font-size:13px}
+.back-top{align-items:center;gap:12px;min-height:44px;display:flex}
+.footer-links .nav-link{min-height:44px}
+.back-top svg{transform:rotate(180deg)}
+
+@media (width<=900px){:root{--gutter:6vw}}
+@media (width<=640px){
+  :root{--gutter:6.3vw}
+  .masthead{height:70px}
+  .brand{width:43px}
+  .brand svg{width:43px;height:32px}
+  .navigation{gap:clamp(14px,4vw,24px)}
+  .nav-link{letter-spacing:.1em;font-size:12px}
+  .navigation .nav-link svg{display:none}
+  .blog-kicker{font-size:12px}
+  .footer{padding-top:120px}
+  .footer-top{margin-bottom:50px}
+  .footer-links{gap:24px}
+  .footer-top .micro{font-size:13px}
+  .email{padding-bottom:22px;font-size:6.9vw}
+  .footer-baseline .micro{font-size:11px}
+  .footer-baseline{margin-top:25px}
+}
+@media (width<=370px){.navigation{gap:13px}.nav-link{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*,:before,:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ── MorBizAI embed theme overrides ──
+   embed.js appends <style id="mbz-styles"> at runtime, so every rule is
+   scoped under #morbizai-blog for higher specificity. */
+#morbizai-blog.mbz-root{--mbz-brand-color:#6f5420;--mbz-brand-color-soft:#efe6cf;--mbz-brand-color-deep:#4a3812;max-width:760px;margin:0 auto;padding:0;color:var(--ink);font-family:var(--sans);line-height:1.65}
+#morbizai-blog .mbz-loading,#morbizai-blog .mbz-empty{padding:clamp(40px,6vw,72px) 0;color:#3f4f45;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(18px,1.6vw,22px)}
+#morbizai-blog .mbz-error{color:#8f1d2c;font-family:var(--sans);font-style:normal}
+#morbizai-blog .mbz-skel-title,#morbizai-blog .mbz-skel-excerpt{background:#1b2e2214}
+#morbizai-blog .mbz-list{border-top:1px solid #1b2e2233}
+#morbizai-blog .mbz-list-item{border-bottom:1px solid #1b2e2226}
+#morbizai-blog .mbz-list-link{padding:clamp(24px,3vw,34px) 0}
+#morbizai-blog .mbz-list-title{font-family:var(--display);font-weight:400;letter-spacing:-.015em;font-size:clamp(22px,2.2vw,30px);line-height:1.25;color:var(--ink);transition:color .25s}
+#morbizai-blog .mbz-list-link:hover .mbz-list-title{color:var(--brass)}
+#morbizai-blog .mbz-list-excerpt{color:#33413a;font-size:16px}
+#morbizai-blog .mbz-list-meta{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.14em;color:#4d5b52;font-size:14px}
+#morbizai-blog .mbz-load-more{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.14em;border-color:#1b2e2255;border-radius:2px;color:var(--ink)}
+#morbizai-blog .mbz-load-more:hover:not(:disabled){background:#1b2e220d;border-color:#1b2e22}
+
+#morbizai-blog .mbz-back{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--brass)}
+#morbizai-blog .mbz-post-title{font-family:var(--display);font-weight:400;letter-spacing:-.025em;font-size:clamp(32px,4.2vw,52px);line-height:1.12;color:var(--ink)}
+#morbizai-blog .mbz-post-meta{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.14em;color:#4d5b52;font-size:15px}
+#morbizai-blog .mbz-meta-dot{color:#7a5e24}
+#morbizai-blog .mbz-author{border-top-color:#1b2e2226;border-bottom-color:#1b2e2226}
+#morbizai-blog .mbz-avatar{color:#f7f2e8}
+#morbizai-blog .mbz-author-bio{color:#3f4f45}
+#morbizai-blog .mbz-share-label{font-family:var(--condensed);color:#4d5b52;letter-spacing:.14em}
+#morbizai-blog .mbz-share-btn{background:#f1efe4;border-color:#1b2e2233;color:#33413a}
+
+#morbizai-blog .mbz-post-content{font-size:18px;line-height:1.78;color:#22332a}
+#morbizai-blog .mbz-post-content h1,#morbizai-blog .mbz-post-content h2,#morbizai-blog .mbz-post-content h3,#morbizai-blog .mbz-post-content h4,
+#morbizai-blog .mbz-body h1,#morbizai-blog .mbz-body h2,#morbizai-blog .mbz-body h3,#morbizai-blog .mbz-body h4{font-family:var(--display);font-weight:400;letter-spacing:-.015em;color:var(--ink)}
+#morbizai-blog .mbz-post-content a{color:var(--brass)}
+#morbizai-blog .mbz-post-content blockquote{color:#33413a;font-family:var(--display);border-left-color:var(--brass)}
+#morbizai-blog .mbz-post-content code{background:#1b2e2212;color:#1b2e22}
+#morbizai-blog .mbz-post-content pre code{background:transparent;color:inherit}
+#morbizai-blog .mbz-post-content th,#morbizai-blog .mbz-post-content td{border-color:#1b2e2233}
+#morbizai-blog .mbz-post-content th{background:#1b2e220d}
+#morbizai-blog .mbz-post-content hr{border-top-color:#1b2e2233}
+#morbizai-blog .mbz-hero figcaption{color:#4d5b52}
+#morbizai-blog .mbz-tldr{background:color-mix(in srgb,var(--brass) 10%,#f3f0e3);border-left-color:var(--brass)}
+#morbizai-blog .mbz-qa{background:#eeebdd;border-color:#1b2e2226}
+#morbizai-blog .mbz-qa-question{color:#4d5b52}
+#morbizai-blog .mbz-takeaways{background:#efe9d2;border-color:#c9b77e}
+#morbizai-blog .mbz-takeaways h3{color:#5a4416;font-family:var(--condensed)!important;letter-spacing:.12em!important}
+#morbizai-blog .mbz-faq{border-top-color:#1b2e2226}
+#morbizai-blog .mbz-faq h3{font-family:var(--display);font-weight:400}
+#morbizai-blog .mbz-faq-item{border-bottom-color:#1b2e2226}
+#morbizai-blog .mbz-faq-item p{color:#33413a}
+@media (width<=640px){#morbizai-blog.mbz-root{padding:0}#morbizai-blog .mbz-post-content{font-size:17px}}
+</style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="72cc94ed-4519-4743-bccb-6f7e39a4d137"></script>
+  <script>
+    window.addEventListener('rn:analytics', function (e) {
+      if (window.umami && e && e.detail && e.detail.event) {
+        window.umami.track(e.detail.event, e.detail);
+      }
+    });
+  </script>
+</head>
+<body id="top">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Robert Nessler, home">
+      <svg viewBox="0 0 72 46" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M1 4H21C32 4 37 8 37 14.4C37 20 32.3 23.7 23.8 24.2C31 25.1 33.5 28.6 34.5 34.8C35.3 39.1 36.1 40.2 39.8 40L40 41C37.9 42 35.4 42.5 33.2 42.5C27.7 42.5 25.7 39 25.2 33.8C24.5 26.7 22.7 24.8 17.1 24.8H14.5V40.3H20.2V41.5H1V40.3H6.1V5.2H1ZM14.5 5.2V23.5H18.5C25.5 23.5 28 20.1 28 14.1C28 8.1 25.4 5.2 19.4 5.2Z"/>
+        <path d="M30.7 4H47L60.2 21.16V9.4C60.2 6.3 59.5 5.2 54.1 5.2V4H71V5.2C67.3 5.2 66.4 6.3 66.4 9.4V42H60.2V34.39L42.9 11.7V35.7C42.9 39 44.4 40.3 49.2 40.3V41.5H31.7V40.3C35.7 40.3 37.4 39.1 37.4 35.7V9.3L34.4 5.2H30.7Z"/>
+      </svg>
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="nav-link" href="/#about">About</a>
+      <a class="nav-link" href="/#projects">Projects</a>
+      <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+      <a class="nav-link" href="/#socials">Socials
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <section class="blog-head" aria-labelledby="blog-title">
+    <p class="blog-kicker">Journal</p>
+    <h1 class="blog-title" id="blog-title">Blog</h1>
+  </section>
+
+  <main class="blog-reading">
+    <!-- MorBizAI blog embed -->
+    <div id="morbizai-blog"></div>
+    <script src="https://app.morbiz.ai/embed.js"
+            data-tenant="robert-personal"
+            data-target="#morbizai-blog"></script>
+  </main>
+
+  <footer class="footer" id="socials">
+    <div class="footer-top">
+      <h2 class="micro">Socials</h2>
+      <div class="footer-links">
+        <a class="nav-link" href="https://www.linkedin.com/in/robertnessler/" target="_blank" rel="noopener noreferrer">LinkedIn
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9"/></svg>
+        </a>
+        <a class="nav-link" href="https://www.instagram.com/theforestking/" target="_blank" rel="noopener noreferrer">Instagram
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg>
+        </a>
+        <a class="nav-link" href="https://x.com/robertnessler" target="_blank" rel="noopener noreferrer">X
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+    <a class="email" href="mailto:robertnessler@gmail.com">
+      <span class="email-text">robertnessler<span class="email-at">@</span>gmail.com</span>
+      <svg viewBox="0 0 65 65" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 63 63 2M3 2h60v60"/></svg>
+    </a>
+    <div class="footer-baseline">
+      <span class="micro">Robert Nessler</span>
+      <a class="back-top micro" href="#top">Back to top
+        <svg width="12" height="15" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 1v16m-6-6 6 6 6-6"/></svg>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
