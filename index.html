@@ -266,6 +266,41 @@ h1{letter-spacing:-.035em;line-height:.95}
       <p class="about-lead">These days I love building with AI. Outside of work, I’m into gardening, World of Warcraft, and getting out to explore.</p>
     </div>
   </div>
+  <!-- PWB-11: Pets. To add a cat, copy one <li class="pet-card"> block, swap the image, name and caption. -->
+  <div class="about-part pets-part reveal" id="pets" aria-labelledby="pets-title">
+    <div class="about-part-head">
+      <h3 class="about-part-title" id="pets-title">Pets</h3>
+      <p class="about-part-note">Thirty-four years of cats, and counting.</p>
+    </div>
+    <ul class="pets-grid">
+      <li class="pet-card">
+        <img class="pet-photo" src="./pets/luna.jpg" alt="Luna, a young Bengal cat, sitting on a table and staring into the camera" width="900" height="900" loading="lazy" decoding="async">
+        <h4 class="pet-name">Luna</h4>
+        <p class="pet-caption">My first cat — I’d wanted a Bengal forever, and she was a great mom.</p>
+      </li>
+      <li class="pet-card">
+        <img class="pet-photo" src="./pets/dark-princess-blanket.jpg" alt="Dark Princess, a gray tabby, lounging on a Giants blanket" width="900" height="900" loading="lazy" decoding="async">
+        <h4 class="pet-name">Dark Princess</h4>
+        <p class="pet-caption">Luna’s daughter, and the one I kept. She has claimed the Giants blanket as her throne.</p>
+      </li>
+      <li class="pet-card">
+        <img class="pet-photo" src="./pets/beige-princess.jpg" alt="Beige Princess, a tabby, loafing in the grass" width="900" height="900" loading="lazy" decoding="async">
+        <h4 class="pet-name">Beige Princess</h4>
+        <p class="pet-caption">Luna’s daughter, now living with my parents. A world-class loafer.</p>
+      </li>
+    </ul>
+  </div>
+
+  <!-- PWB-11: Philanthropy -->
+  <div class="about-part philanthropy-part reveal" id="philanthropy" aria-labelledby="philanthropy-title">
+    <div class="about-part-head">
+      <h3 class="about-part-title" id="philanthropy-title">Philanthropy</h3>
+    </div>
+    <div class="philanthropy-body">
+      <p class="philanthropy-text">A soft spot for cats comes with responsibilities. With <a href="https://www.instagram.com/bayareatnr/" target="_blank" rel="noopener noreferrer">Bay Area Cats</a>, I drive rescue cats to and from their spay and neuter appointments, which mostly means being the chauffeur, the negotiator, and occasionally the search party. The full story, including Maple, is in <a class="philanthropy-link" href="#cat-rescue">Cat Rescue<svg viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1v16m-6-6 6 6 6-6"/></svg></a> under Projects.</p>
+    </div>
+  </div>
+
   <div class="film" aria-hidden="true"></div>
 </section>
 
@@ -801,5 +836,43 @@ h1{letter-spacing:-.035em;line-height:.95}
   });
 })();
 </script>
+<style>
+/* PWB-11: Pets and Philanthropy inside About (Layered Forest) */
+.about-me{--parchment:#f2ecdf;--brass:#c7a45a;--brass-line:#c7a45a8c}
+/* Keep the deep-moss band behind all About content; the khaki fade stays in the bottom padding */
+.about.about-me{background:linear-gradient(180deg,#0d2419 0,#143324 clamp(180px,22vw,320px),#173a29 calc(100% - 130px),#3a4d33 calc(100% - 80px),#8a8859 calc(100% - 32px),#c2ba86 100%)}
+@media (width<=760px){.about.about-me{background:linear-gradient(180deg,#0d2419 0,#143324 240px,#173a29 calc(100% - 64px),#3a4d33 calc(100% - 40px),#8a8859 calc(100% - 16px),#c2ba86 100%)}}
+.about-part{position:relative;z-index:1;margin-top:clamp(64px,7vw,120px);padding-top:clamp(40px,4.5vw,72px);border-top:1px solid #f2ecdf33}
+.about-part-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(28px,3vw,48px)}
+.about-part-title{font-family:var(--display);font-weight:400;letter-spacing:-.02em;font-size:clamp(44px,4.8vw,80px);line-height:1.05;color:var(--parchment)}
+.about-part-note{font-family:var(--condensed);text-transform:uppercase;letter-spacing:.18em;font-size:15px;font-weight:500;color:#f2ecdfcc;padding-bottom:.7em;text-align:right}
+.pets-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(28px,3vw,44px) clamp(18px,2vw,32px)}
+.pet-card{min-width:0;display:flex;flex-direction:column}
+.pet-photo{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:16px;background:#143324;box-shadow:0 18px 40px #04100b59;outline:1px solid #c7a45a59;outline-offset:-1px;transition:transform .6s cubic-bezier(.2,.65,.3,1)}
+.pet-card:hover .pet-photo{transform:translateY(-4px)}
+.pet-name{font-family:var(--display);font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:clamp(24px,2.1vw,32px);line-height:1.15;color:var(--parchment);margin-top:18px}
+.pet-caption{letter-spacing:-.005em;font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.55;color:#f2ecdfe6;margin-top:8px;max-width:30em}
+.philanthropy-part{display:grid;grid-template-columns:1fr 1.35fr;gap:6vw;align-items:start}
+.philanthropy-part .about-part-head{margin-bottom:0}
+.philanthropy-text{letter-spacing:-.02em;font-size:clamp(18px,1.6vw,24px);line-height:1.5;color:var(--parchment);max-width:34em;padding-top:8px}
+.philanthropy-text a{color:var(--parchment);font-weight:600;border-bottom:1px solid var(--brass-line);transition:color .3s,border-color .3s}
+.philanthropy-text a:hover,.philanthropy-text a:focus-visible{color:var(--brass);border-bottom-color:var(--brass)}
+.philanthropy-link{white-space:nowrap}
+.philanthropy-link svg{display:inline-block;width:.62em;height:.72em;margin-left:.3em;vertical-align:-.02em;color:var(--brass)}
+@media (width<=760px){
+.about-grid{grid-template-columns:1fr;gap:26px}
+.about-text{padding-top:0}
+.about-part-head{flex-direction:column;align-items:flex-start;gap:12px}
+.about-part-note{text-align:left;padding-bottom:0}
+.philanthropy-part{grid-template-columns:1fr;gap:22px}
+.philanthropy-text{padding-top:0}
+}
+@media (width<=640px){
+.pets-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.pet-photo{border-radius:12px}
+.pet-name{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.pet-card:hover .pet-photo{transform:none}}
+</style>
 </body>
 </html>
