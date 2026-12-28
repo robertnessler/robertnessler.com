@@ -170,6 +170,10 @@ a.tl-card:hover .exit-badge{border-color:#4a3812;color:#4a3812;background:#7a5e2
 .maple-name{color:#1b2e22}
 .maple-text{color:#1b2e22ee}
 .maple-photo{outline-color:#1b2e2240}
+.cats-left{display:flex;flex-direction:column;gap:28px;min-width:0}
+.cat-transport-figure{margin:0}
+.cat-transport-photo{width:min(100%,380px);height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 38%;border-radius:16px;display:block;box-shadow:0 18px 40px #0a1a1240;outline:1px solid #1b2e2240;outline-offset:-1px}
+.cat-transport-cap{font-family:var(--condensed);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#34452f;margin-top:10px}
 .footer{background:linear-gradient(180deg,#c2ba86 0%,#6d7350 5%,#1d3a2a 16%,#0a1d14 40%,#071b12 100%);color:#f2ecdf;padding-top:190px}
 .email{border-bottom-color:#f2ecdf40}
 .email:hover{color:#c7a45a}
@@ -273,14 +277,14 @@ h1{letter-spacing:-.035em;line-height:.95}
     </div>
     <ul class="pets-grid">
       <li class="pet-card">
-        <img class="pet-photo" src="./pets/luna.jpg" alt="Luna, a young Bengal cat, sitting on a table and staring into the camera" width="900" height="900" loading="lazy" decoding="async">
+        <img class="pet-photo" src="./pets/luna-shoulder.jpg" alt="Luna, a Bengal cat, perched on Robert’s shoulder" width="900" height="900" loading="lazy" decoding="async">
         <h4 class="pet-name">Luna</h4>
-        <p class="pet-caption">My first cat. I’d wanted a Bengal forever, and she was a great mom.</p>
+        <p class="pet-caption">My first cat. I’d wanted a Bengal forever, and she was a great mom (and an undefeated shoulder parrot).</p>
       </li>
       <li class="pet-card">
-        <img class="pet-photo" src="./pets/dark-princess-blanket.jpg" alt="Dark Princess, a gray tabby, lounging on a Giants blanket" width="900" height="900" loading="lazy" decoding="async">
+        <img class="pet-photo" src="./pets/dark-princess-cast.jpg" alt="Robert with a young Dark Princess wearing a green cast on her leg" width="900" height="900" loading="lazy" decoding="async">
         <h4 class="pet-name">Dark Princess</h4>
-        <p class="pet-caption">Luna’s daughter, and the one I kept. She has claimed the Giants blanket as her throne.</p>
+        <p class="pet-caption">Luna’s daughter, and the one I kept. Here she is as a kitten rocking a green cast.</p>
       </li>
       <li class="pet-card">
         <img class="pet-photo" src="./pets/beige-princess.jpg" alt="Beige Princess, a tabby, loafing in the grass" width="900" height="900" loading="lazy" decoding="async">
@@ -332,11 +336,17 @@ h1{letter-spacing:-.035em;line-height:.95}
         <div class="stat"><span class="num">4 / 4</span><span class="lbl">Escaped cats caught</span></div>
       </div>
       <div class="cats-lower">
-        <ul class="hl compact">
-          <li><strong>881+</strong> cats driven to spay &amp; neuter appointments in 2026</li>
-          <li><strong>2,000+</strong> miles driven</li>
-          <li><strong>4 for 4</strong> on escaped cats caught <span class="dash">—</span> two inside Petco, one in under a minute, and Maple</li>
-        </ul>
+        <div class="cats-left">
+          <ul class="hl compact">
+            <li><strong>881+</strong> cats driven to spay &amp; neuter appointments in 2026</li>
+            <li><strong>2,000+</strong> miles driven</li>
+            <li><strong>4 for 4</strong> on escaped cats caught: two inside Petco, one in under a minute, and Maple</li>
+          </ul>
+          <figure class="cat-transport-figure">
+            <img class="cat-transport-photo" src="./cat-transport.jpg" alt="Robert in a Bay Area Cats shirt driving a car packed with cat carriers" width="960" height="998" loading="lazy" decoding="async">
+            <figcaption class="cat-transport-cap">Transport run with a full back seat.</figcaption>
+          </figure>
+        </div>
         <div class="maple-standalone maple-callout">
           <img class="maple-photo" src="./maple.jpg" alt="Maple outside by the trap" width="900" height="905" loading="lazy" decoding="async">
           <div class="maple-body">
